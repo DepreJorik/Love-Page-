@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    overflow-x: hidden;
+}
+
+.card {
+    background: rgba(255,255,255,0.95);
+    border-radius: 25px;
+    max-width: 420px;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    position: relative;
+    z-index: 1;
+}
+
+.photo {
+    width: 100%;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    object-fit: cover;
+}
+
+h1 {
+    color: #ff4d6d;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #333;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.signature {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* 💖 Сердечки */
+.heart {
+    position: fixed;
+    top: -20px;
+    color: #ff4d6d;
+    font-size: 20px;
+    animation: fall linear forwards;
+    z-index: 0;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <img src="photo.jpg" alt="Мы ❤️" class="photo">
+
+    <h1>Любимая ❤️</h1>
+
+    <p>
+        Я люблю тебя настолько сильно,
+        что готов делиться с тобой последней картошкой фри 🍟
+        и даже не спорить, что ты всегда права (ну… почти 😄).<br><br>
+
+        Я люблю тебя больше сна по утрам,
+        больше вкусной еды
+        и даже больше, чем залипать в телефон без причины —
+        а это, согласись, уровень.<br><br>
+
+        С тобой любая обычная фигня становится счастьем,
+        а я рядом с тобой — самым везучим человеком на планете.
+        Спасибо, что ты есть у меня.<br><br>
+
+        Я люблю тебя. <b>Очень. Безлимитно. Навсегда ❤️</b>
+    </p>
+
+    <div class="signature">— Твой Никита</div>
+</div>
+
+<script>
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '❤️';
+
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (16 + Math.random() * 24) + 'px';
+    heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
